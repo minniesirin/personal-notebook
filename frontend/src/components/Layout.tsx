@@ -1,10 +1,13 @@
+import { Outlet } from "react-router"
 import Navbar from "./Navbar"
 
-function Layout({children}: {children: any}) {
+function Layout() {
   return (
     <>
-        <Navbar />
-        {children}
+      <Navbar />
+      <main>
+        <Outlet />
+      </main>
     </>
   )
 }
