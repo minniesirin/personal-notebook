@@ -63,8 +63,6 @@ function Register() {
                     ...prev,
                     ...newErrorMessage
                 }))
-
-                console.log(isError, errorMessage)
             }
         }
     }
