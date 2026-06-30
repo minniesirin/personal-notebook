@@ -1,11 +1,18 @@
 require('dotenv').config()
 const express = require('express')
+const cors = require('cors')
 const indexRouter = require('./routes')
 const registerRouter = require('./routes/register')
 const loginRouter = require('./routes/login')
 const notebooklistRouter = require('./routes/notebooklist')
 
 const app = express()
+
+const corsOption = {
+    origin: process.env.FRONTEND_URL
+}
+
+app.use(cors(corsOption))
 
 app.use(express.json())
 

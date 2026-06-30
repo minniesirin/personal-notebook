@@ -8,7 +8,10 @@ router.post('/', async (req, res) => {
     const { username, password } = req.body
 
     if(!(username && password)){
-        return res.status(400).send("All input is required")
+        return res.status(400).json({
+            fields: ['username', 'password'],
+            message: 'All input is required'
+        })
     }
 
     try{
@@ -18,7 +21,10 @@ router.post('/', async (req, res) => {
         )
 
         if(oldUser.length !== 0){
-            return res.status(409).send('This username is already in use')
+            return res.status(409).json({
+                fields: ['username'],
+                message: 'This username is already in use'
+            })
         }
 
         const hashPassword = await bcrypt.hash(password, 10)
@@ -34,10 +40,7 @@ router.post('/', async (req, res) => {
         }
         const token = jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: '1d'})
 
-        res.status(201).json({
-            user: payload,
-            token
-        })
+        res.status(201).json({token})
     }
     catch(err){
         console.log(err);

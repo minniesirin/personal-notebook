@@ -8,7 +8,10 @@ router.post('/', async (req, res) => {
     const { username, password } = req.body
 
     if(!(username && password)){
-        return res.status(400).send("All input is required")
+        return res.status(400).send({
+            fields: ['username', 'password'],
+            message: 'All input is required'
+        })
     }
     
     try{
@@ -18,7 +21,10 @@ router.post('/', async (req, res) => {
         )
 
         if(rows.length === 0){
-            return res.status(401).send('Invalid username or password')
+            return res.status(401).json({
+                fields: ['username', 'password'],
+                message: 'Invalid username or password'
+            })
         }
 
         const user = rows[0]
@@ -31,13 +37,13 @@ router.post('/', async (req, res) => {
 
             const token = jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: '1d'})
 
-            return res.status(200).json({
-                user: payload,
-                token
-            })
+            return res.status(200).json({token})
         }
 
-        return res.status(401).send('Invalid username or password')
+        return res.status(401).json({
+            fields: ['username', 'password'],
+            message: 'Invalid username or password'
+        })
     }
     catch(err){
         console.log(err)
