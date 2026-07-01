@@ -38,7 +38,7 @@ router.post('/', async (req, res) => {
             id: results.insertId,
             username
         }
-        const token = jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: '1d'})
+        const token = jwt.sign(payload, process.env.JWT_SECRET, {expiresIn: '1h'})
 
         res.status(201).json({token})
     }
