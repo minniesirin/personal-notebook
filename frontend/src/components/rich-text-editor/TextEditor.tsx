@@ -7,8 +7,12 @@ import Highlight from '@tiptap/extension-highlight'
 import { BulletList, OrderedList, ListItem } from '@tiptap/extension-list'
 import MenuBar from './MenuBar'
 import { useDebounce } from 'use-debounce';
+import { useParams } from 'react-router'
+import axios, { AxiosError } from 'axios'
 
 function TextEditor() {
+    const { notebookId } = useParams()
+
     const editor = useEditor({
         extensions: [
             StarterKit.configure({
@@ -35,33 +39,71 @@ function TextEditor() {
                 }
             })
         ], // define your extension array
-        content: '<p>Hello World!</p>', // initial content
+        content: `Notebook ${notebookId}`, // initial content
         editorProps: {
             attributes: {
                 class: "min-h-[100px] border rounded-lg m-4 p-4 focus:outline-none"
             }
         },
         onUpdate: ({ editor }) => {
-            setContent(editor.getJSON())
+            setData(editor.getJSON())
         },
     })
 
     // Memoize the provider value to avoid unnecessary re-renders
     const providerValue = useMemo(() => ({ editor }), [editor])
 
-    const fetchData = (data: any) => {
-        // fetch here later
-        console.log(data)
+    const loadData = async () => {
+        try{
+            const res = await axios.get(`${import.meta.env.VITE_API_URL}/notebook/${notebookId}`, {
+                headers: {
+                    'authorization': `Bearer ${localStorage.getItem('token')}`
+                }
+            })
+
+            // console.log(res.data.message)
+            // console.log(res.data.notebookContent)
+
+            editor.commands.setContent(res.data.notebookContent)
+        }
+        catch(err){
+            console.log(err)
+        }
     }
 
-    const [content, setContent] = useState({})
+    const saveData = async (notebookContent: any) => {
+        try{
+            const res = await axios.patch(
+                `${import.meta.env.VITE_API_URL}/notebook/${notebookId}`,
+                {
+                    notebookContent
+                },
+                {
+                    headers: {
+                        'authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                }
+            )
 
-    const [debouncedEditor] = useDebounce(content, 1000);
+            // console.log(res.data.message)
+        }
+        catch(err: any | AxiosError){
+            console.log(err.response.mesage)
+        }
+    }
+
+    const [data, setData] = useState({})
+    const [isLoaded, setIsLoaded] = useState(false)
+
+    const [debouncedEditor] = useDebounce(data, 1000);
 
     useEffect(() => {
-        if (debouncedEditor) {
-            // save
-            fetchData(debouncedEditor)
+        loadData().then(() => setIsLoaded(true))
+    }, [])
+
+    useEffect(() => {
+        if (debouncedEditor && isLoaded) {
+            saveData(debouncedEditor)
         }
     }, [debouncedEditor]);
 
