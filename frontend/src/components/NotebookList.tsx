@@ -2,12 +2,25 @@ import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import axios, { Axios, AxiosError } from 'axios'
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useAsyncError, useNavigate } from 'react-router'
+import NotebookListCard from './NotebookListCard'
+import Modal from '@mui/material/Modal'
+import Typography from '@mui/material/Typography'
+import TextField from '@mui/material/TextField'
+
+interface NotebookItem{
+  id: number
+  title: string
+  content: any
+  last_modified: string
+}
 
 function NotebookList() {
   const [list, setList] = useState([])
   const [isError, setIsError] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [title, setTitle] = useState('My notebook')
 
   const navigate = useNavigate()
 
@@ -19,7 +32,9 @@ function NotebookList() {
         }
       })
 
-      setList(res.data)
+      setList(res.data.selectedRows)
+
+      // console.log(res.data.selectedRows)
     }
     catch(err: any | AxiosError){
       console.log(err.response.message)
@@ -27,10 +42,16 @@ function NotebookList() {
     }
   }
 
-  async function createNotebook(){
+  async function createNotebook(e: React.SubmitEvent<HTMLFormElement>){
+    e.preventDefault()
+
     try{
+      setIsModalOpen(false)
+
       const res = await axios.post(`${import.meta.env.VITE_API_URL}/notebook`,
-        {},
+        {
+          title
+        },
         {
           headers: {
             'authorization': `Bearer ${localStorage.getItem('token')}`
@@ -53,11 +74,54 @@ function NotebookList() {
   return (
     <main style={{margin: '20px'}}>
       <Box sx={{ my: 5 }}>
-        <Button variant='contained' onClick={() => createNotebook()}>New notebook</Button>
+        <Button variant='contained' onClick={() => setIsModalOpen(true)}>New notebook</Button>
       </Box>
-      
-      {!isError && list}
-      {isError && errorMessage}
+
+      <Modal
+        open={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      >
+        <Box
+          component='form'
+          onSubmit={createNotebook}
+          sx={{
+          width: '400px',
+          padding: '20px',
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          display: 'flex',
+          flexDirection: 'column',
+          rowGap: '20px',
+          backgroundColor: 'white'
+        }}>
+          <Typography variant='h6'>Create new notebook</Typography>
+          <TextField 
+            required
+            variant='outlined' 
+            id="notebook-title" 
+            label="Title" 
+            defaultValue="My notebook"
+            onChange={(e) => setTitle(e.target.value)}
+          />
+          <Button variant='contained' type='submit'>Create</Button>
+        </Box>
+      </Modal>
+
+      <Box sx={{
+        mt: 4,
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(420px, 1fr))',
+        rowGap: 2,
+        placeItems: 'center'
+      }}>
+        {
+          list.map((l: NotebookItem)  => {
+            return <NotebookListCard key={l.id} notebookId={l.id} title={l.title} contentJSON={l.content} last_modified={l.last_modified} />
+          })
+        }
+      </Box>
     </main>
   )
 }

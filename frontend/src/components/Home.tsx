@@ -37,7 +37,7 @@ function Home() {
             Create your personal notebook
           </Typography>
           <Box>
-            <Button variant="contained" onClick={() => navigate('/notebook-list')}>Get started</Button>
+            <Button variant="contained" href="/notebook-list">Get started</Button>
           </Box>
         </Box>
       </Box>

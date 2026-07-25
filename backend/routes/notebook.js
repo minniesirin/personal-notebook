@@ -7,12 +7,13 @@ const router = express.Router()
 router.post('/', auth, async (req, res) => {
     // create a new notebook
     
+    const { title } = req.body
     const { id, username } = req.user
 
     try{
         const [results] = await pool.query(
             'INSERT INTO notebooks (title, content, user_id, username) VALUES (?, ?, ?, ?)',
-            ['', '{}', id, username]
+            [title, '{}', id, username]
         )
 
         res.json({
@@ -35,15 +36,16 @@ router.get('/:id', auth, async (req, res) => {
 
     try{
         const [results] = await pool.query(
-            'SELECT content FROM notebooks WHERE id = ?',
+            'SELECT title, content FROM notebooks WHERE id = ?',
             [id]
         )
 
-        const selectedContent = results[0].content
+        const selectedRows = results[0]
 
         res.status(200).json({
             message: "Selected successfully",
-            notebookContent: selectedContent
+            notebookTitle: selectedRows.title,
+            notebookContent: selectedRows.content
         })
     }
     catch(err){

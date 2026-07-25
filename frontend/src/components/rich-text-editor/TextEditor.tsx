@@ -9,6 +9,8 @@ import MenuBar from './MenuBar'
 import { useDebounce } from 'use-debounce';
 import { useParams } from 'react-router'
 import axios, { AxiosError } from 'axios'
+import Typography from '@mui/material/Typography'
+import Box from '@mui/material/Box'
 
 function TextEditor() {
     const { notebookId } = useParams()
@@ -64,7 +66,11 @@ function TextEditor() {
             // console.log(res.data.message)
             // console.log(res.data.notebookContent)
 
-            editor.commands.setContent(res.data.notebookContent)
+            const notebookTitle = res.data.notebookTitle
+            const jsonContent = res.data.notebookContent
+
+            setTitle(notebookTitle)
+            if(JSON.stringify(jsonContent) != '{}') editor.commands.setContent(jsonContent)
         }
         catch(err){
             console.log(err)
@@ -92,6 +98,7 @@ function TextEditor() {
         }
     }
 
+    const [title, setTitle] = useState('')
     const [data, setData] = useState({})
     const [isLoaded, setIsLoaded] = useState(false)
 
@@ -109,8 +116,12 @@ function TextEditor() {
 
     return (
         <EditorContext.Provider value={providerValue}>
-            <MenuBar />
-            <EditorContent editor={editor} />
+            <Box sx={{ padding: '20px' }}>
+                <Typography variant='h5'>{title}</Typography>
+                <MenuBar />
+                <EditorContent editor={editor} />
+            </Box>
+            
             {/* <FloatingMenu editor={editor}>This is the floating menu</FloatingMenu>
             <BubbleMenu editor={editor}>This is the bubble menu</BubbleMenu> */}
         </EditorContext.Provider>
