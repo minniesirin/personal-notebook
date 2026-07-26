@@ -11,6 +11,7 @@ import { useParams } from 'react-router'
 import axios, { AxiosError } from 'axios'
 import Typography from '@mui/material/Typography'
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
 
 function TextEditor() {
     const { notebookId } = useParams()
@@ -94,7 +95,7 @@ function TextEditor() {
             // console.log(res.data.message)
         }
         catch(err: any | AxiosError){
-            console.log(err.response.mesage)
+            console.log(err.response.message)
         }
     }
 
@@ -110,14 +111,19 @@ function TextEditor() {
 
     useEffect(() => {
         if (debouncedEditor && isLoaded) {
+            // autosave
             saveData(debouncedEditor)
         }
     }, [debouncedEditor]);
 
     return (
         <EditorContext.Provider value={providerValue}>
-            <Box sx={{ padding: '20px' }}>
-                <Typography variant='h5'>{title}</Typography>
+            <Box sx={{ paddingX: '40px', paddingY: '30px' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <Typography variant='h5'>{title}</Typography>
+                    <Button variant='contained' onClick={() => saveData(data)}>Save</Button>
+                </Box>
+                
                 <MenuBar />
                 <EditorContent editor={editor} />
             </Box>
