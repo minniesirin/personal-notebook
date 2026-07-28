@@ -8,7 +8,7 @@ router.get('/', auth, async (req, res) => {
 
     try{
         const [results] = await pool.query(
-            'SELECT id, title, content, last_modified FROM notebooks WHERE user_id = ?',
+            'SELECT id, title, content, last_modified FROM notebooks WHERE user_id = ? AND deleted_at IS NULL',
             [id]
         )
 

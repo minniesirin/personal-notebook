@@ -67,6 +67,10 @@ function NotebookList() {
     }
   }
 
+  function handleItemDelete(deletedId: Number){
+    setList((prev) => prev.filter((item: NotebookItem) => item.id != deletedId))
+  }
+
   useEffect(() => {
     fetchUserNotebookList()
   }, [])
@@ -118,7 +122,14 @@ function NotebookList() {
       }}>
         {
           list.map((l: NotebookItem)  => {
-            return <NotebookListCard key={l.id} notebookId={l.id} title={l.title} contentJSON={l.content} last_modified={l.last_modified} />
+            return <NotebookListCard 
+                      key={l.id} 
+                      notebookId={l.id} 
+                      title={l.title} 
+                      contentJSON={l.content} 
+                      last_modified={l.last_modified}
+                      onDelete={handleItemDelete}
+                    />
           })
         }
       </Box>

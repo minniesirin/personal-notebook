@@ -80,4 +80,26 @@ router.patch('/:id', auth, async (req, res) => {
     }
 })
 
+router.delete('/:id', auth, async (req, res) => {
+    const { id } = req.params
+
+    try{
+        // soft delete
+        const [results] = await pool.query(
+            'UPDATE notebooks SET deleted_at = CURRENT_TIMESTAMP WHERE id = ?',
+            [id]
+        )
+
+        res.status(200).json({
+            message: 'Deleted successfully'
+        })
+    }
+    catch(err){
+        console.log(err)
+        res.status(400).json({
+            message: 'Cannot delete'
+        })
+    }
+})
+
 module.exports = router
