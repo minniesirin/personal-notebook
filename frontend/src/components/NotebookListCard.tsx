@@ -18,12 +18,13 @@ interface NotebookListCardProps{
     notebookId: number
     title: string
     contentJSON: JSONContent
-    last_modified: string
+    last_modified_date: string
     onDelete: Function
 }
 
 function NotebookListCard(props: NotebookListCardProps) {
-    const { notebookId, title, contentJSON, last_modified, onDelete } = props
+    const { notebookId, title, contentJSON, last_modified_date, onDelete } = props
+    const last_modified = new Date(last_modified_date).toLocaleString()
 
     const [anchorElMenu, setAnchorElMenu] = useState<null | HTMLElement>(null)
 

@@ -127,7 +127,7 @@ function NotebookList() {
                       notebookId={l.id} 
                       title={l.title} 
                       contentJSON={l.content} 
-                      last_modified={l.last_modified}
+                      last_modified_date={l.last_modified}
                       onDelete={handleItemDelete}
                     />
           })
