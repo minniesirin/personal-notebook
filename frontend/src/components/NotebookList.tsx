@@ -1,8 +1,8 @@
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
-import axios, { Axios, AxiosError } from 'axios'
+import axios, { AxiosError } from 'axios'
 import { useEffect, useState } from 'react'
-import { useAsyncError, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import NotebookListCard from './NotebookListCard'
 import Modal from '@mui/material/Modal'
 import Typography from '@mui/material/Typography'
@@ -17,8 +17,8 @@ interface NotebookItem{
 
 function NotebookList() {
   const [list, setList] = useState([])
-  const [isError, setIsError] = useState(false)
-  const [errorMessage, setErrorMessage] = useState('')
+  // const [isError, setIsError] = useState(false)
+  // const [errorMessage, setErrorMessage] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [title, setTitle] = useState('My notebook')
 

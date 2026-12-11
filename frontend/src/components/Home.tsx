@@ -2,11 +2,8 @@ import Box from "@mui/material/Box"
 import Typography from "@mui/material/Typography"
 import heroImage from "@/assets/images/hero-section-img.jpg"
 import Button from "@mui/material/Button"
-import { useNavigate } from "react-router"
 
 function Home() {
-  const navigate = useNavigate();
-
   return (
     <Box sx={{
       minHeight: '90vh',

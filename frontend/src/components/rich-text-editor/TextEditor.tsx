@@ -80,7 +80,7 @@ function TextEditor() {
 
     const saveData = async (notebookContent: any) => {
         try{
-            const res = await axios.patch(
+            await axios.patch(
                 `${import.meta.env.VITE_API_URL}/notebook/${notebookId}`,
                 {
                     notebookContent

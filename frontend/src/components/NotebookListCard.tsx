@@ -38,7 +38,7 @@ function NotebookListCard(props: NotebookListCardProps) {
 
     async function handleDelete(){
         try{
-            const res = await axios.delete(`${import.meta.env.VITE_API_URL}/notebook/${notebookId}`, {
+            await axios.delete(`${import.meta.env.VITE_API_URL}/notebook/${notebookId}`, {
                 headers: {
                     'authorization': `Bearer ${localStorage.getItem('token')}`
                 }
